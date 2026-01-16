@@ -1,0 +1,45 @@
+Az_Agent_Obeservations:
+
+1. Yes! The solution I just implemented is fully dynamic and will work automatically with any number of tables and columns. Here's how:
+
+What happens automatically:
+
+Discovers ALL tables - No hardcoding, queries INFORMATION_SCHEMA.TABLES at runtime
+Fetches ALL columns for each table - Queries INFORMATION_SCHEMA.COLUMNS dynamically
+Auto-labels tables based on column patterns:
+Contains name, address, email, phone → Labeled as PARENT TABLE
+Contains columns ending with Id or ID → Labeled as CHILD TABLE
+Passes full schema to AI agents - They see all tables and columns, then intelligently choose the right one
+Example with 4 tables:
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+& "C:\Dk\Az_Agent_Framework\.venv\Scripts\Activate.ps1"
+
+If you later add:
+
+Person (id, name, address, email)
+Memberships (id, PersonId, type, startDate)
+Orders (id, PersonId, orderDate, amount)
+Addresses (id, PersonId, street, city, zip)
+The agent will see:
+
+And when you ask:
+
+"name is missing" → Uses Person table
+"street is missing" → Uses Addresses table
+"orderDate is wrong" → Uses Orders table
+No code changes needed - it adapts automatically to your schema! The AI agent looks at the column names and picks the right table.
+
+2. User Experience:
+Instead of requiring multiple commands like:
+
+"sync phone for ID 1004"
+"sync name for ID 1004"
+"sync date of birth for ID 1004"
+You just say one thing, and the system intelligently fills all gaps! 🎯
+
+This is the intended behavior and makes the sync tool more powerful and user-friendly.
+
+3. We need say one good example, For example, membership details may not exist in Cosmos DB but are available in the 
+SQL source database. When using the agent driver for synchronization, it will only sync valid values. In SQL, personId 
+is a foreign key, but in Cosmos DB the same relationship is represented as a JSON child array. Because of this difference, 
+the agent will not automatically create the child property in Cosmos DB, and the value will be excluded during sync.
