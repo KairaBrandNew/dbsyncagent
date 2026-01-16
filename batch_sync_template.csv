@@ -1,0 +1,6 @@
+Task ID,Priority,Record ID,Source DB,Targeted DB,Action,Status,Result,Description
+TASK-001,High,1001,SQLServer,CosmosDB,Sync,Pending,,Age value missing for Person ID 1001 sync from sql
+TASK-002,High,1002,SQLServer,CosmosDB,Sync,Pending,,Phone number and date of birth missing for Person ID 1002 sync from sql
+TASK-003,Medium,1003,SQLServer,CosmosDB,Sync,Pending,,Address missing for Person ID 1003 sync from sql
+TASK-004,High,1011,SQLServer,CosmosDB,Sync,Pending,,Name field is NULL for Person ID 1011 sync from sql
+TASK-005,Medium,1013,CosmosDB,SQLServer,Sync,Pending,,firstname missing in SQL for Person ID 1013 sync from Cosmos
